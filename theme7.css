@@ -1,0 +1,62 @@
+/* ============================================================
+   主题 7 · 白字黑描边 + 灰底
+   白色粗体 + 黑色描边，每条弹幕下面垫一层很淡的灰底
+   既有描边的强对比，又比纯文字更稳
+   ============================================================ */
+
+@layer template {
+  .event {
+    --event-font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    --shadow-color: #000;
+    --event-message-text: #fff;
+    --event-username-text-0: #fff;
+    --event-username-text-1: #ffd666;
+    --event-username-text-2: #ff9ad5;
+    --event-username-text-3: #8ef2a9;
+    --event-superchat-top-text: #fff;
+  }
+
+  body { background: transparent !important; }
+
+  /* 每条弹幕：淡灰底 + 圆角 */
+  .event {
+    font-size: 26px !important;
+    line-height: 1.4;
+    background-color: rgba(0, 0, 0, .28); /* 灰底浓度，想更淡改成 .18，更重改成 .4 */
+    border-radius: 8px;
+    padding: 5px 12px;
+    margin: 6px 0;
+  }
+
+  .event .username, .event .username-text,
+  .event .message, .event .price { font-size: 26px !important; }
+
+  .event .username { font-weight: 700; }
+  .event .timestamp { font-size: 16px !important; opacity: .75; }
+
+  /* 黑色描边 */
+  .event .username, .event .message, .event .price {
+    text-shadow:
+      -2px -2px var(--shadow-color), -2px -1px var(--shadow-color), -2px 0 var(--shadow-color), -2px 1px var(--shadow-color), -2px 2px var(--shadow-color),
+      -1px -2px var(--shadow-color), -1px -1px var(--shadow-color), -1px 0 var(--shadow-color), -1px 1px var(--shadow-color), -1px 2px var(--shadow-color),
+       0px -2px var(--shadow-color),  0px -1px var(--shadow-color),  0px 0 var(--shadow-color),  0px 1px var(--shadow-color),  0px 2px var(--shadow-color),
+       1px -2px var(--shadow-color),  1px -1px var(--shadow-color),  1px 0 var(--shadow-color),  1px 1px var(--shadow-color),  1px 2px var(--shadow-color),
+       2px -2px var(--shadow-color),  2px -1px var(--shadow-color),  2px 0 var(--shadow-color),  2px 1px var(--shadow-color),  2px 2px var(--shadow-color);
+  }
+
+  /* 主播：灰底带一点黄 */
+  .event--message.user-type--streamer {
+    background-color: rgba(255, 225, 77, .16);
+    box-shadow: inset 3px 0 0 #ffe14d;
+  }
+
+  /* 想要整块灰底而不是每条一个，取消下面注释、同时把上面 .event 的 background-color 删掉
+  .event-list {
+    background-color: rgba(0, 0, 0, .25);
+    border-radius: 12px;
+    padding: 10px;
+  }
+  */
+
+  .event-list { padding: 6px 0; }
+}
