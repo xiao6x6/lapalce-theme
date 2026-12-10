@@ -1,0 +1,70 @@
+/* ============================================================
+   主题 6 · 极简白粗字
+   纯白、加粗、无背景、无描边、无时间戳
+   只保留一点点投影保证亮背景上还能看清
+   ============================================================ */
+
+@layer template {
+  .event {
+    --event-font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;
+    --event-message-text: #fff;
+    --event-username-text-0: #fff;
+    --event-username-text-1: #fff;
+    --event-username-text-2: #fff;
+    --event-username-text-3: #fff;
+    --event-superchat-top-text: #fff;
+  }
+
+  body { background: transparent !important; }
+
+  /* 正文：大、粗、干净 */
+  .event {
+    font-size: 30px !important;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: .3px;
+    padding: 3px 0;
+  }
+
+  /* 用户名：小一号、稍淡，和正文同行 */
+  .event .username,
+  .event .username-text {
+    font-size: 19px !important;
+    font-weight: 600;
+    color: rgba(255, 255, 255, .72) !important;
+    margin-right: 8px;
+    letter-spacing: 0;
+  }
+
+  .event .message,
+  .event .price {
+    font-size: 30px !important;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  /* 极简：不描边，只留一点点投影 */
+  .event .username,
+  .event .message,
+  .event .price {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+  }
+
+  /* 想完全无阴影，把上面那块换成：
+     text-shadow: none;
+  */
+
+  /* 隐藏时间戳 */
+  .event .timestamp { display: none !important; }
+
+  /* 只显示正文、不要用户名时，取消下面注释 */
+  /* .event .username, .event .username-text { display: none !important; } */
+
+  /* 主播：同色，只是更重 */
+  .event--message.user-type--streamer {
+    font-weight: 900;
+  }
+
+  /* 列表：不要额外装饰 */
+  .event-list { padding: 6px 0; }
+}
