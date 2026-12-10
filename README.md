@@ -1,6 +1,6 @@
 # LAPLACE Chat 远程主题（GitHub 托管，推荐）
 
-4 套自定义主题，配合 LAPLACE Chat 的「远程模板」使用。
+5 套自定义主题，配合 LAPLACE Chat 的「远程模板」使用。
 
 ## 文件
 
@@ -10,6 +10,7 @@
 | theme2.css | 磨砂卡片 | 深色画面、游戏 |
 | theme3.css | 霓虹赛博 | 科技风、夜场 |
 | theme4.css | 奶油浅色 | 日系、生活区、亮画面 |
+| theme5.css | 手账便签 | 可爱风、手账/杂谈，占画面但有个性 |
 
 ## 部署到 GitHub（约 3 分钟）
 

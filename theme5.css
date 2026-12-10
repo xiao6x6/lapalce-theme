@@ -1,0 +1,107 @@
+/* ============================================================
+   主题 5 · 手账便签（完全不同的风格）
+   每条弹幕 = 一张歪着贴的便签：胶带 + 横线纸纹 + 手写字体
+   主播弹幕是粉色便签，SC 是蓝色便签
+   注意：便签会占画面，建议给 OBS 源留一点边距
+   ============================================================ */
+
+@layer template {
+  .event {
+    --event-font-family: 'Comic Sans MS', 'Segoe Print', 'KaiTi', '楷体', cursive;
+    --event-message-text: #3b2f2f;
+    --event-username-text-0: #8a6a4a;
+    --event-username-text-1: #c0392b;
+    --event-username-text-2: #a0522d;
+    --event-username-text-3: #2e7d32;
+    --event-superchat-top-text: #3b2f2f;
+  }
+
+  body { background: transparent !important; }
+
+  /* ---------- 便签本体 ---------- */
+  .event {
+    position: relative;
+    font-size: 22px !important;
+    line-height: 30px;
+    background-color: #fff9c4;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 29px,
+      rgba(120, 90, 40, .10) 29px,
+      rgba(120, 90, 40, .10) 30px
+    );
+    border-radius: 3px;
+    padding: 16px 14px 10px;
+    margin: 16px 8px;
+    box-shadow:
+      0 6px 14px rgba(0, 0, 0, .18),
+      0 1px 0 rgba(255, 255, 255, .65) inset;
+  }
+
+  /* 交替歪一点，像随手贴上去的 */
+  .event:nth-child(odd)  { transform: rotate(-1.2deg); }
+  .event:nth-child(even) { transform: rotate(1deg); }
+
+  /* ---------- 胶带 ---------- */
+  .event::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 78px;
+    height: 20px;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgba(255, 255, 255, .58);
+    border-left: 1px dashed rgba(0, 0, 0, .12);
+    border-right: 1px dashed rgba(0, 0, 0, .12);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .10);
+  }
+
+  /* ---------- 署名放上面，小一号 ---------- */
+  .event .username,
+  .event .username-text {
+    font-size: 15px !important;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+    letter-spacing: .3px;
+  }
+
+  .event .message,
+  .event .price {
+    font-size: 22px !important;
+  }
+
+  .event .timestamp {
+    font-size: 12px !important;
+    color: rgba(59, 47, 47, .5);
+  }
+
+  /* 便签靠纸色对比，不用描边 */
+  .event .username,
+  .event .message,
+  .event .price { text-shadow: none; }
+
+  /* ---------- 主播：粉色便签 ---------- */
+  .event--message.user-type--streamer {
+    background-color: #ffe0ec;
+    box-shadow:
+      0 6px 14px rgba(160, 60, 100, .22),
+      0 0 0 2px rgba(255, 170, 200, .55) inset;
+  }
+  .event--message.user-type--streamer .username { color: #b03060; }
+
+  /* ---------- 醒目留言：蓝色便签 ---------- */
+  .event--superchat {
+    background-color: #dff3ff;
+  }
+
+  /* ---------- 列表淡出 ---------- */
+  .event-list {
+    --offset: 18px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--offset), #000 calc(100% - var(--offset)), transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 var(--offset), #000 calc(100% - var(--offset)), transparent);
+    padding: 8px 12px;
+  }
+}
