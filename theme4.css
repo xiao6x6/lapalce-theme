@@ -1,0 +1,45 @@
+/* ============================================================
+   主题 4 · 奶油浅色（日系/生活区）
+   浅色卡片 + 深色字，画面偏亮时用
+   ============================================================ */
+
+@layer template {
+  .event {
+    --event-font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    --event-message-text: #2b2b33;
+    --event-username-text-0: #6b6b7a;
+    --event-username-text-1: #c78a00;
+    --event-username-text-2: #b3477f;
+    --event-username-text-3: #3c8f5f;
+    --event-superchat-top-text: #2b2b33;
+  }
+
+  body { background: transparent !important; }
+
+  .event { font-size: 23px !important; line-height: 1.4; }
+  .event .message, .event .username, .event .price { font-size: 23px !important; }
+  .event .timestamp { font-size: 15px !important; color: #999; }
+
+  .event--message {
+    background: rgba(255, 255, 255, .88);
+    border-radius: 14px;
+    padding: 6px 12px;
+    margin: 7px 0;
+    box-shadow: 0 2px 10px rgba(60, 60, 90, .12);
+  }
+
+  .event--message.user-type--streamer {
+    background: #fff6d6;
+    box-shadow: inset 3px 0 0 #f2c200, 0 2px 10px rgba(60, 60, 90, .12);
+  }
+
+  .event .username, .event .message, .event .price {
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .9);
+  }
+
+  .event-list {
+    --offset: 24px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--offset), #000 calc(100% - var(--offset)), transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 var(--offset), #000 calc(100% - var(--offset)), transparent);
+  }
+}

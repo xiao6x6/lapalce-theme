@@ -1,0 +1,49 @@
+/* ============================================================
+   主题 3 · 霓虹赛博（科技风/夜场）
+   青色文字 + 发光描边，主播弹幕变成品红
+   ============================================================ */
+
+@layer template {
+  .event {
+    --event-font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    --shadow-color: #04070f;
+    --event-message-text: #e8faff;
+    --event-username-text-0: #7de3ff;
+    --event-username-text-1: #ffd76a;
+    --event-username-text-2: #ff8ae2;
+    --event-username-text-3: #8dffb0;
+    --event-superchat-top-text: #fff;
+  }
+
+  body { background: transparent !important; }
+
+  .event { font-size: 25px !important; line-height: 1.5; }
+  .event .message, .event .username, .event .price { font-size: 25px !important; }
+  .event .username { font-weight: 800; letter-spacing: .5px; }
+
+  .event .username, .event .message, .event .price {
+    text-shadow:
+      -2px -2px 0 var(--shadow-color), 0 -2px 0 var(--shadow-color), 2px -2px 0 var(--shadow-color),
+      -2px 0 0 var(--shadow-color), 2px 0 0 var(--shadow-color),
+      -2px 2px 0 var(--shadow-color), 0 2px 0 var(--shadow-color), 2px 2px 0 var(--shadow-color),
+      0 0 8px rgba(125, 227, 255, .75),
+      0 0 18px rgba(125, 227, 255, .45);
+  }
+
+  .event--message.user-type--streamer { --shadow-color: #2a001f; }
+  .event--message.user-type--streamer .username,
+  .event--message.user-type--streamer .message {
+    color: #fff;
+    text-shadow:
+      -2px -2px 0 #2a001f, 0 -2px 0 #2a001f, 2px -2px 0 #2a001f,
+      -2px 0 0 #2a001f, 2px 0 0 #2a001f,
+      -2px 2px 0 #2a001f, 0 2px 0 #2a001f, 2px 2px 0 #2a001f,
+      0 0 10px #ff3df0, 0 0 22px #ff3df0;
+  }
+
+  .event-list {
+    --offset: 24px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--offset), #000 calc(100% - var(--offset)), transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 var(--offset), #000 calc(100% - var(--offset)), transparent);
+  }
+}

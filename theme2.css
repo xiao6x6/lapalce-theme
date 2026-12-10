@@ -1,0 +1,48 @@
+/* ============================================================
+   主题 2 · 磨砂卡片（深色界面/游戏）
+   每条弹幕一张半透明圆角卡片，主播卡片带黄色侧边强调
+   ============================================================ */
+
+@layer template {
+  .event {
+    --event-font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    --event-message-text: #f2f4ff;
+    --event-username-text-0: #c8d0ff;
+    --event-username-text-1: #ffd666;
+    --event-username-text-2: #ff9ad5;
+    --event-username-text-3: #8ef2a9;
+    --event-superchat-top-text: #fff;
+  }
+
+  body { background: transparent !important; }
+
+  .event { font-size: 24px !important; line-height: 1.4; }
+  .event .message, .event .username, .event .price { font-size: 24px !important; }
+  .event .timestamp { font-size: 16px !important; opacity: .7; }
+
+  .event--message {
+    background: rgba(16, 18, 30, .55);
+    border-radius: 12px;
+    padding: 6px 12px;
+    margin: 8px 0;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, .22);
+    backdrop-filter: blur(6px); /* OBS 里卡顿就删掉这行 */
+  }
+
+  .event--message.user-type--streamer {
+    background: rgba(255, 225, 77, .16);
+    box-shadow: inset 3px 0 0 #ffe14d, 0 2px 14px rgba(0, 0, 0, .22);
+  }
+
+  .event--superchat { border-radius: 12px; overflow: hidden; }
+
+  .event .username, .event .message, .event .price {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+  }
+
+  .event-list {
+    --offset: 24px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--offset), #000 calc(100% - var(--offset)), transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 var(--offset), #000 calc(100% - var(--offset)), transparent);
+  }
+}

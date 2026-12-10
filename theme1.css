@@ -1,0 +1,45 @@
+/* ============================================================
+   主题 1 · 大字描边（万能，游戏/杂谈都稳）
+   白字 + 黑描边，无背景，最不挡画面
+   用法：上传到静态托管，把 raw 链接填进 LAPLACE Chat 的「远程模板」
+   ============================================================ */
+
+@layer template {
+  .event {
+    --event-font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    --shadow-color: #000;
+    --event-message-text: #fff;
+    --event-username-text-0: #fff;
+    --event-username-text-1: #ffd666;
+    --event-username-text-2: #ff9ad5;
+    --event-username-text-3: #8ef2a9;
+    --event-superchat-top-text: #fff;
+  }
+
+  body { background: transparent !important; }
+
+  .event { font-size: 28px !important; line-height: 1.45; }
+  .event .username, .event .username-text,
+  .event .message, .event .price { font-size: 28px !important; }
+  .event .username { font-weight: 700; }
+  .event .timestamp { font-size: 18px !important; }
+
+  .event .username, .event .message, .event .price {
+    text-shadow:
+      -2px -2px var(--shadow-color), -2px -1px var(--shadow-color), -2px 0 var(--shadow-color), -2px 1px var(--shadow-color), -2px 2px var(--shadow-color),
+      -1px -2px var(--shadow-color), -1px -1px var(--shadow-color), -1px 0 var(--shadow-color), -1px 1px var(--shadow-color), -1px 2px var(--shadow-color),
+       0px -2px var(--shadow-color),  0px -1px var(--shadow-color),  0px 0 var(--shadow-color),  0px 1px var(--shadow-color),  0px 2px var(--shadow-color),
+       1px -2px var(--shadow-color),  1px -1px var(--shadow-color),  1px 0 var(--shadow-color),  1px 1px var(--shadow-color),  1px 2px var(--shadow-color),
+       2px -2px var(--shadow-color),  2px -1px var(--shadow-color),  2px 0 var(--shadow-color),  2px 1px var(--shadow-color),  2px 2px var(--shadow-color);
+  }
+
+  .event--message.user-type--streamer { --shadow-color: #ffe14d; }
+  .event--message.user-type--streamer .username,
+  .event--message.user-type--streamer .message { color: #000; font-weight: 800; }
+
+  .event-list {
+    --offset: 26px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--offset), #000 calc(100% - var(--offset)), transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 var(--offset), #000 calc(100% - var(--offset)), transparent);
+  }
+}
